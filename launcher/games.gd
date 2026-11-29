@@ -28,8 +28,46 @@ var _over := false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_add_pad_buttons()
 	_scan()
 	_build_overlay()
+
+
+## Xbox and Nintendo pads put A and B (and X and Y) in swapped places, so a
+## child pressing "A" may be pressing either. Both bottom/right buttons choose
+## in menus and jump; both left/top buttons are the action button.
+func _add_pad_buttons() -> void:
+	var extra := {
+		"ui_accept": [JOY_BUTTON_A, JOY_BUTTON_B],
+		"jump": [JOY_BUTTON_A, JOY_BUTTON_B],
+		"action": [JOY_BUTTON_X, JOY_BUTTON_Y],
+	}
+	for action: String in extra:
+		for button: JoyButton in extra[action]:
+			var event := InputEventJoypadButton.new()
+			event.device = -1
+			event.button_index = button
+			if not InputMap.action_has_event(action, event):
+				InputMap.action_add_event(action, event)
+	# B now chooses, so it must not also mean "cancel".
+	for event in InputMap.action_get_events("ui_cancel"):
+		if event is InputEventJoypadButton:
+			InputMap.action_erase_event("ui_cancel", event)
+
+
+## If nothing on a menu is highlighted (say, after a mouse click on empty
+## space), the first press on a pad or keyboard highlights something again.
+func _input(event: InputEvent) -> void:
+	if not (event is InputEventJoypadButton or event is InputEventJoypadMotion or event is InputEventKey):
+		return
+	if get_viewport().gui_get_focus_owner() != null:
+		return
+	if _overlay.visible:
+		(_again if _over else _resume).grab_focus()
+	elif current == null:
+		var card := get_tree().get_first_node_in_group("game_cards") as Control
+		if card:
+			card.grab_focus()
 
 
 func _scan() -> void:

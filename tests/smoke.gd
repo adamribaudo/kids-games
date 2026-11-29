@@ -83,6 +83,21 @@ func _run() -> void:
 	_check(not paused and games.current == null, "menu() leaves the game")
 	_check(root.gui_get_focus_owner() is Button, "a game card has the focus on the menu")
 
+	# Gamepad on the menu: D-pad moves the highlight, and either of the
+	# bottom/right face buttons starts the game (Xbox A, Nintendo A).
+	var first := root.gui_get_focus_owner()
+	await _pad(JOY_BUTTON_DPAD_RIGHT)
+	_check(root.gui_get_focus_owner() != first, "D-pad moves the menu highlight")
+	await _pad(JOY_BUTTON_B)
+	_check(games.current != null, "right face button starts the highlighted game")
+	games.menu()
+	await _frames(5)
+	root.gui_release_focus()
+	await _pad(JOY_BUTTON_DPAD_LEFT)
+	_check(root.gui_get_focus_owner() is Button, "a pad press brings back a lost highlight")
+	await _pad(JOY_BUTTON_A)
+	_check(games.current != null, "bottom face button starts the highlighted game")
+
 	print("FAILED" if _failed else "ALL OK")
 	quit(1 if _failed else 0)
 
@@ -92,6 +107,15 @@ func _find(games: Node, id: String) -> GameInfo:
 		if info.id == id:
 			return info
 	return null
+
+
+func _pad(button: JoyButton) -> void:
+	for pressed in [true, false]:
+		var event := InputEventJoypadButton.new()
+		event.button_index = button
+		event.pressed = pressed
+		Input.parse_input_event(event)
+		await _frames(3)
 
 
 func _frames(count: int) -> void:

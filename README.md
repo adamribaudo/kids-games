@@ -17,10 +17,13 @@ godot --path .
 | | Keyboard | Gamepad |
 |---|---|---|
 | Move | WASD / arrows | D-pad / left stick |
-| Jump | Space, W, Up | A |
-| Action (spray water in Secret Bobo) | X, Shift | X |
+| Jump | Space, W, Up | A or B |
+| Action (spray water in Secret Bobo) | X, Shift | X or Y |
 | Pause | Esc, P | Start |
-| Menus | arrows + Enter | D-pad / stick + A |
+| Menus | arrows + Enter | D-pad / stick + A or B |
+
+A/B and X/Y are doubled up because Xbox and Nintendo pads swap them; the extra
+buttons are added in `launcher/games.gd`.
 
 These are the input actions `move_left`, `move_right`, `move_up`, `move_down`,
 `jump`, `action` and `pause` (Project Settings > Input Map).

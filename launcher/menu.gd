@@ -58,6 +58,7 @@ func _ready() -> void:
 func _card(info: GameInfo) -> Button:
 	var card := Button.new()
 	card.custom_minimum_size = CARD_SIZE
+	card.add_to_group("game_cards")
 	Games.style_button(card, info.color)
 	card.pressed.connect(Games.play.bind(info))
 
