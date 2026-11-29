@@ -64,7 +64,10 @@ The two samples show both styles: `games/star_hopper` (side-on platformer) and
 ./export_web.sh --serve   # ...and serves it on http://localhost:8790
 ```
 
-`build/web` is a static site; host it anywhere. The build has threads off, so
+Every push to `main` runs the test, builds the web version and publishes it to
+https://adamribaudo.github.io/kids-games/ (`.github/workflows/pages.yml`).
+
+`build/web` is a static site, so it can be hosted anywhere else too. The build has threads off, so
 it needs no special server headers. Browsers only report a gamepad after its
 first button press.
 
