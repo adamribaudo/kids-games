@@ -88,10 +88,52 @@ size = Vector2(127, 24)
 color = Color(1, 0.9, 0.2, 0.45)
 one_way = true
 
+[node name="TopLeftIsland" type="StaticBody2D" parent="Platforms"]
+position = Vector2(208, 190)
+script = ExtResource("2")
+size = Vector2(147, 24)
+color = Color(1, 0.9, 0.2, 0.45)
+one_way = true
+
+[node name="UpperIsland" type="StaticBody2D" parent="Platforms"]
+position = Vector2(760, 218)
+script = ExtResource("2")
+size = Vector2(275, 24)
+color = Color(1, 0.9, 0.2, 0.45)
+one_way = true
+
+[node name="TopShelf" type="StaticBody2D" parent="Platforms"]
+position = Vector2(1500, 140)
+script = ExtResource("2")
+size = Vector2(120, 20)
+color = Color(1, 0.9, 0.2, 0.45)
+one_way = true
+
+[node name="MushroomLow" type="StaticBody2D" parent="Platforms"]
+position = Vector2(1245, 362)
+script = ExtResource("2")
+size = Vector2(60, 16)
+color = Color(1, 0.9, 0.2, 0.45)
+one_way = true
+
+[node name="MushroomHigh" type="StaticBody2D" parent="Platforms"]
+position = Vector2(1398, 305)
+script = ExtResource("2")
+size = Vector2(60, 16)
+color = Color(1, 0.9, 0.2, 0.45)
+one_way = true
+
+[node name="MushroomRight" type="StaticBody2D" parent="Platforms"]
+position = Vector2(1425, 378)
+script = ExtResource("2")
+size = Vector2(48, 16)
+color = Color(1, 0.9, 0.2, 0.45)
+one_way = true
+
 [node name="Player" type="CharacterBody2D" parent="."]
 position = Vector2(260, 640)
 script = ExtResource("3")
-jump_speed = 900.0
+jump_speed = 950.0
 size = Vector2(56, 92)
 
 [node name="Camera" type="Camera2D" parent="Player"]

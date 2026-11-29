@@ -23,7 +23,7 @@ SPRITES = {
     "dino": ("50zyj550zyj550zy", 340),
     "fish": ("uae8o3uae8o3uae8", 220),
 }
-LEVEL = ("625eu9625eu9625e", 1080)
+LEVEL = ("7kh1n87kh1n87kh1", 1080)
 WORK_HEIGHT = 1000
 # Room round the character so the movement shader has somewhere to push pixels.
 PAD = 0.12
