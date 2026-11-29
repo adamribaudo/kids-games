@@ -1,6 +1,6 @@
 extends SceneTree
-## Plays each sample game with pretend button presses and checks it can be won.
-##   godot --headless --path . -s tests/smoke.gd
+## Plays each game with pretend button presses and checks it can be won.
+##   godot --headless --fixed-fps 60 --path . -s tests/smoke.gd
 
 var _failed := false
 
@@ -12,7 +12,7 @@ func _initialize() -> void:
 func _run() -> void:
 	var games := root.get_node("Games")
 	await _frames(5)
-	_check(games.list.size() >= 2, "found %d games" % games.list.size())
+	_check(games.list.size() >= 3, "found %d games" % games.list.size())
 	for info in games.list:
 		_check(ResourceLoader.exists(info.scene_path()), "%s has main.tscn" % info.id)
 
@@ -22,7 +22,7 @@ func _run() -> void:
 	var player: CharacterBody2D = current_scene.get_node("Player")
 	Input.action_press("move_right")
 	for i in 1800:
-		if games._won:
+		if games._over:
 			break
 		if player.is_on_floor():
 			Input.action_press("jump")
@@ -31,7 +31,7 @@ func _run() -> void:
 		await physics_frame
 	Input.action_release("move_right")
 	Input.action_release("jump")
-	_check(games._won, "star_hopper can be finished by running right and jumping")
+	_check(games._over, "star_hopper can be finished by running right and jumping")
 	_check(paused, "the win screen pauses the game")
 
 	# Carrot Patch: carry the bunny onto each carrot.
@@ -43,7 +43,31 @@ func _run() -> void:
 	for carrot: Node2D in carrots:
 		bunny.position = carrot.position
 		await _frames(4)
-	_check(games._won, "carrot_patch is won once every carrot is found")
+	_check(games._over, "carrot_patch is won once every carrot is found")
+
+	# Secret Bobo: stand still and nobody saves you...
+	games.play(_find(games, "secret_bobo"))
+	await _frames(5)
+	for i in 3600:
+		if games._over:
+			break
+		await physics_frame
+	_check(games._over and current_scene._beaten == 0, "secret_bobo: a bad guy catches a unicorn that does nothing")
+
+	# ...but keep spraying towards each bad guy and all three wash away.
+	games.restart()
+	await _frames(5)
+	var unicorn: PlatformerPlayer = current_scene.get_node("Player")
+	Input.action_press("action")
+	for i in 7200:
+		if games._over:
+			break
+		var bad_guy: Variant = current_scene._spray.enemy
+		if is_instance_valid(bad_guy):
+			unicorn.facing = signf(bad_guy.position.x - unicorn.position.x)
+		await physics_frame
+	Input.action_release("action")
+	_check(games._over and current_scene._beaten == 3, "secret_bobo: spraying beats all three bad guys")
 
 	# Pause, then back to the menu.
 	games.restart()

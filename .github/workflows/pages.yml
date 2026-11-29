@@ -52,7 +52,7 @@ jobs:
       - name: Test
         run: |
           ~/godot/godot --headless --path . --import
-          ~/godot/godot --headless --path . -s tests/smoke.gd
+          ~/godot/godot --headless --fixed-fps 60 --path . -s tests/smoke.gd
 
       - name: Build the web version
         run: GODOT=~/godot/godot ./export_web.sh

@@ -13,6 +13,12 @@ extends StaticBody2D
 		color = value
 		queue_redraw()
 
+## Lets you jump up through it from underneath and land on top.
+@export var one_way := false:
+	set(value):
+		one_way = value
+		_sync()
+
 var _shape: CollisionShape2D
 
 
@@ -31,6 +37,7 @@ func _sync() -> void:
 	if _shape:
 		(_shape.shape as RectangleShape2D).size = size
 		_shape.position = size / 2.0
+		_shape.one_way_collision = one_way
 	queue_redraw()
 
 

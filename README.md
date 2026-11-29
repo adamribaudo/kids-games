@@ -18,7 +18,7 @@ godot --path .
 |---|---|---|
 | Move | WASD / arrows | D-pad / left stick |
 | Jump | Space, W, Up | A |
-| Action (spare, for your games) | X, Shift | X |
+| Action (spray water in Secret Bobo) | X, Shift | X |
 | Pause | Esc, P | Start |
 | Menus | arrows + Enter | D-pad / stick + A |
 
@@ -38,6 +38,7 @@ From the game's scripts:
 
 ```gdscript
 Games.win("You did it!")   # win screen: Play again / Pick another game
+Games.lose("Oh no!")       # same, with Try again
 Games.restart()            # start this game again
 Games.menu()               # back to the picker
 ```
@@ -53,9 +54,27 @@ In `shared/`, for building levels in the editor without art:
 - `Pickup` (`pickup.gd`): a coin or star on an Area2D that emits `collected`.
 - `PlatformerPlayer` (`platformer_player.gd`): run-and-jump player on a
   CharacterBody2D, with forgiving jumps and a respawn when it falls.
+- `MorphSprite` (`morph_sprite.gd` + `morph.gdshader`): makes one still
+  picture move: legs swing, bodies ripple, wings flap, the whole thing
+  squashes and stretches.
 
 The two samples show both styles: `games/star_hopper` (side-on platformer) and
 `games/carrot_patch` (top-down, timed).
+
+## Secret Bobo
+
+`games/secret_bobo`: the unicorn sprays water (X) at bad guys that come one at
+a time; the winged cat tags along.
+
+- The level is one picture (`art/level.jpg`). What you can stand on are the
+  `Block` nodes under `Platforms` in `main.tscn`, traced over the picture.
+  They show as faint red and yellow boxes in the editor and are hidden in the
+  game; yellow ones can be jumped up through.
+- Bad guys and their speed, health and movement are the `KINDS` table in
+  `enemy.gd`; the order they arrive in is `BAD_GUYS` in `secret_bobo.gd`.
+- New art: `python tools/cut_sprites.py <folder of source images>` removes the
+  flat grey background, drops loose bits, and writes the pictures to `art/`.
+  Add new source images to the list at the top of that script.
 
 ## Web build
 
@@ -75,7 +94,7 @@ first button press.
 
 ```
 godot --headless --path . --import
-godot --headless --path . -s tests/smoke.gd
+godot --headless --fixed-fps 60 --path . -s tests/smoke.gd
 ```
 
-Plays both samples with pretend input and checks they can be won.
+Plays every game with pretend input and checks it can be won.

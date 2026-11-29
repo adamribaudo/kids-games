@@ -5,6 +5,7 @@ extends Node
 ## A game is a folder under res://games holding main.tscn and game.tres.
 ## From inside a game:
 ##   Games.win("You did it!")   show the win screen
+##   Games.lose("Oh no!")       show the try-again screen
 ##   Games.restart()            start this game again
 ##   Games.menu()               back to the game-select screen
 
@@ -22,7 +23,7 @@ var _title: Label
 var _resume: Button
 var _again: Button
 var _back: Button
-var _won := false
+var _over := false
 
 
 func _ready() -> void:
@@ -64,14 +65,22 @@ func restart() -> void:
 
 
 func win(message := "You did it!") -> void:
-	if current == null or _won:
+	_end(message, "Play again")
+
+
+func lose(message := "Oh no!") -> void:
+	_end(message, "Try again")
+
+
+func _end(message: String, again: String) -> void:
+	if current == null or _over:
 		return
-	_won = true
-	_show_overlay(message)
+	_over = true
+	_show_overlay(message, again)
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if current == null or _won or not event.is_action_pressed("pause"):
+	if current == null or _over or not event.is_action_pressed("pause"):
 		return
 	if _overlay.visible:
 		_hide_overlay()
@@ -80,17 +89,17 @@ func _unhandled_input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 
-func _show_overlay(message: String) -> void:
+func _show_overlay(message: String, again := "Start over") -> void:
 	_title.text = message
-	_resume.visible = not _won
-	_again.text = "Play again" if _won else "Start over"
+	_resume.visible = not _over
+	_again.text = again
 	_overlay.show()
 	get_tree().paused = true
-	(_again if _won else _resume).grab_focus()
+	(_again if _over else _resume).grab_focus()
 
 
 func _hide_overlay() -> void:
-	_won = false
+	_over = false
 	_overlay.hide()
 	get_tree().paused = false
 

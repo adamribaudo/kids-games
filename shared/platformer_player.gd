@@ -10,6 +10,8 @@ extends CharacterBody2D
 @export var gravity := 2200.0
 @export var size := Vector2(48, 56)
 @export var color := Color("ff7b54")
+## Turn off when a script that extends this one brings its own picture.
+@export var draw_body := true
 ## Fall below this y and you go back to the last safe ground.
 @export var fall_limit := 1000.0
 
@@ -19,7 +21,8 @@ const JUMP_BUFFER := 0.12
 var _coyote := 0.0
 var _buffer := 0.0
 var _safe := Vector2.ZERO
-var _facing := 1.0
+## 1 when looking right, -1 when looking left.
+var facing := 1.0
 
 
 func _ready() -> void:
@@ -35,8 +38,8 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("move_left", "move_right")
 	velocity.x = move_toward(velocity.x, direction * speed, speed * 10.0 * delta)
-	if direction != 0.0 and signf(direction) != _facing:
-		_facing = signf(direction)
+	if direction != 0.0 and signf(direction) != facing:
+		facing = signf(direction)
 		queue_redraw()
 
 	velocity.y += gravity * delta
@@ -64,10 +67,12 @@ func _physics_process(delta: float) -> void:
 
 
 func _draw() -> void:
+	if not draw_body:
+		return
 	var body := Rect2(-size.x / 2.0, -size.y, size.x, size.y)
 	draw_rect(body, color)
 	var eye_y := -size.y * 0.68
 	for offset in [0.05, 0.3]:
-		var eye := Vector2(_facing * size.x * offset, eye_y)
+		var eye := Vector2(facing * size.x * offset, eye_y)
 		draw_circle(eye, 6.0, Color.WHITE)
-		draw_circle(eye + Vector2(_facing * 2.0, 0), 3.0, Color("222222"))
+		draw_circle(eye + Vector2(facing * 2.0, 0), 3.0, Color("222222"))

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="GameInfo" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://launcher/game_info.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Secret Bobo"
+blurb = "Spray the bad guys with water before they reach you!"
+color = Color(0.56, 0.36, 0.8, 1)
+order = 5
