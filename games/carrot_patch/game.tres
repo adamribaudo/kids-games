@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="GameInfo" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://launcher/game_info.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Carrot Patch"
+blurb = "Hop around the garden and find every carrot. How fast can you go?"
+color = Color(0.25, 0.64, 0.3, 1)
+order = 20

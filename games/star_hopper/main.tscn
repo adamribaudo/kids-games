@@ -1,0 +1,140 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://games/star_hopper/star_hopper.gd" id="1"]
+[ext_resource type="Script" path="res://shared/block.gd" id="2"]
+[ext_resource type="Script" path="res://shared/pickup.gd" id="3"]
+[ext_resource type="Script" path="res://shared/platformer_player.gd" id="4"]
+
+[node name="StarHopper" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Blocks" type="Node2D" parent="."]
+
+[node name="LeftWall" type="StaticBody2D" parent="Blocks"]
+position = Vector2(-40, -400)
+script = ExtResource("2")
+size = Vector2(40, 1120)
+
+[node name="GroundA" type="StaticBody2D" parent="Blocks"]
+position = Vector2(0, 620)
+script = ExtResource("2")
+size = Vector2(900, 100)
+
+[node name="GroundB" type="StaticBody2D" parent="Blocks"]
+position = Vector2(1060, 620)
+script = ExtResource("2")
+size = Vector2(700, 100)
+
+[node name="LedgeLow" type="StaticBody2D" parent="Blocks"]
+position = Vector2(1250, 500)
+script = ExtResource("2")
+size = Vector2(200, 30)
+color = Color(0.72, 0.5, 0.3, 1)
+
+[node name="LedgeHigh" type="StaticBody2D" parent="Blocks"]
+position = Vector2(1500, 390)
+script = ExtResource("2")
+size = Vector2(200, 30)
+color = Color(0.72, 0.5, 0.3, 1)
+
+[node name="GroundC" type="StaticBody2D" parent="Blocks"]
+position = Vector2(1940, 620)
+script = ExtResource("2")
+size = Vector2(500, 100)
+
+[node name="StepOne" type="StaticBody2D" parent="Blocks"]
+position = Vector2(2440, 540)
+script = ExtResource("2")
+size = Vector2(200, 180)
+
+[node name="StepTwo" type="StaticBody2D" parent="Blocks"]
+position = Vector2(2640, 460)
+script = ExtResource("2")
+size = Vector2(200, 260)
+
+[node name="Floating" type="StaticBody2D" parent="Blocks"]
+position = Vector2(3040, 460)
+script = ExtResource("2")
+size = Vector2(160, 30)
+color = Color(0.72, 0.5, 0.3, 1)
+
+[node name="GroundD" type="StaticBody2D" parent="Blocks"]
+position = Vector2(3320, 620)
+script = ExtResource("2")
+size = Vector2(700, 100)
+
+[node name="RightWall" type="StaticBody2D" parent="Blocks"]
+position = Vector2(4020, -400)
+script = ExtResource("2")
+size = Vector2(40, 1120)
+
+[node name="Coins" type="Node2D" parent="."]
+
+[node name="Coin1" type="Area2D" parent="Coins"]
+position = Vector2(400, 570)
+script = ExtResource("3")
+
+[node name="Coin2" type="Area2D" parent="Coins"]
+position = Vector2(600, 570)
+script = ExtResource("3")
+
+[node name="Coin3" type="Area2D" parent="Coins"]
+position = Vector2(980, 480)
+script = ExtResource("3")
+
+[node name="Coin4" type="Area2D" parent="Coins"]
+position = Vector2(1350, 450)
+script = ExtResource("3")
+
+[node name="Coin5" type="Area2D" parent="Coins"]
+position = Vector2(1600, 340)
+script = ExtResource("3")
+
+[node name="Coin6" type="Area2D" parent="Coins"]
+position = Vector2(2100, 570)
+script = ExtResource("3")
+
+[node name="Coin7" type="Area2D" parent="Coins"]
+position = Vector2(2540, 490)
+script = ExtResource("3")
+
+[node name="Coin8" type="Area2D" parent="Coins"]
+position = Vector2(2740, 410)
+script = ExtResource("3")
+
+[node name="Coin9" type="Area2D" parent="Coins"]
+position = Vector2(3120, 410)
+script = ExtResource("3")
+
+[node name="Coin10" type="Area2D" parent="Coins"]
+position = Vector2(3500, 570)
+script = ExtResource("3")
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(3850, 550)
+script = ExtResource("3")
+look = 1
+radius = 44.0
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(150, 620)
+script = ExtResource("4")
+
+[node name="Camera" type="Camera2D" parent="Player"]
+position = Vector2(0, -120)
+limit_left = 0
+limit_right = 4020
+limit_bottom = 720
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Coins" type="Label" parent="HUD"]
+offset_left = 30.0
+offset_top = 20.0
+offset_right = 400.0
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(0.1, 0.15, 0.3, 1)
+theme_override_font_sizes/font_size = 36
+text = "Coins"
